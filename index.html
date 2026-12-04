@@ -208,6 +208,7 @@
                     <option value="A">A - 成品</option>
                     <option value="B">B - 半成品</option>
                     <option value="C">C - 物料</option>
+                    <option value="D">D - 費用</option>
                 </select>
             </div>
             <div class="form-group">
@@ -418,6 +419,7 @@
                         <option value="A">A - 成品</option>
                         <option value="B">B - 半成品</option>
                         <option value="C">C - 物料</option>
+                        <option value="D">D - 費用</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -498,7 +500,7 @@
                     <label class="opt-title">分組方式</label>
                     <select id="optGroupBy" onchange="renderTable()">
                         <option value="bom">依成品 BOM 分類</option>
-                        <option value="attr">依屬性（成品/半成品/物料）</option>
+                        <option value="attr">依屬性（成品/半成品/物料/費用）</option>
                         <option value="material">依物料類型</option>
                         <option value="source">依產品來源</option>
                         <option value="none">不分組（平面列表）</option>
@@ -760,12 +762,12 @@ function setSyncStatus(ok) {
 }
 
 // === 編碼解析 ===
-const VALID_ATTR = ['A','B','C'];
+const VALID_ATTR = ['A','B','C','D'];
 const VALID_SOURCE = ['1','2','3'];
 const VALID_MATERIAL = ['ELE','PNE','MEC','PAC','PLA','CHE','FAS','TRA','RUB','CAB','OPT','CON','RSP','FOS','LMB','FOU','OVT','ARS','ANJ','OHB','AOI'];
 const VALID_GRADE = ['N','R'];
 
-const ATTR_LABEL = {A:'成品',B:'半成品',C:'物料'};
+const ATTR_LABEL = {A:'成品',B:'半成品',C:'物料',D:'費用'};
 // 客供費用倉 B碼
 const EXPENSE_MAT_LABEL = {T:'端子/接頭類',C:'線材/束線類',S:'焊接/耗材類',H:'五金/緊固類',P:'包裝/保護類',M:'化學/膠類',O:'其他雜項'};
 const VALID_EXPENSE_MAT = ['T','C','S','H','P','M','O'];
@@ -925,14 +927,14 @@ function populateAddParent() {
     populateAddParentSemi();
 }
 
-// 建立物料（C）或半成品（B）時可複選的「所屬半成品」核選方塊；
+// 建立物料（C）、費用（D）或半成品（B）時可複選的「所屬半成品」核選方塊；
 // 物料可以同時掛在多個半成品底下（共用件），半成品也可以掛在另一個半成品底下（多層巢狀）；屬性=成品時整組隱藏
 function populateAddParentSemi() {
     const group = document.getElementById('addParentSemiGroup');
     const box = document.getElementById('addParentSemi');
     if (!group || !box) return;
     const attr = document.getElementById('attr').value;
-    if (attr !== 'C' && attr !== 'B') {
+    if (attr !== 'C' && attr !== 'B' && attr !== 'D') {
         group.style.display = 'none';
         return;
     }
@@ -1025,7 +1027,7 @@ async function addCode() {
     const materialLabel = materialEl.options[materialEl.selectedIndex].text.split(' - ')[1] || vals[2];
     const desc = document.getElementById('desc').value.trim();
     const parents = vals[0] !== 'A' ? Array.from(checkedParentCodes) : [];
-    const parentSemis = (vals[0] === 'C' || vals[0] === 'B') ? Array.from(checkedParentSemiCodes) : [];
+    const parentSemis = (vals[0] === 'C' || vals[0] === 'B' || vals[0] === 'D') ? Array.from(checkedParentSemiCodes) : [];
     parents.push(...parentSemis);
 
     try {
@@ -1518,7 +1520,7 @@ function exportSelectedCSV() {
 // （半成品掛半成品、物料掛在很深的半成品底下，階層還是分別維持 1 跟 2）。
 // 一個編碼若同時歸屬多個上層（共用件），會依各自路徑各出現一次，才能正確反映實際用在哪裡。
 const BOM_CSV_HEADER = '階層,編碼,上層編碼,屬性,產品來源,物料類型代碼,物料類型,品別,描述,建立日期\n';
-const BOM_LEVEL_BY_ATTR = { '成品': 0, '半成品': 1, '物料': 2 };
+const BOM_LEVEL_BY_ATTR = { '成品': 0, '半成品': 1, '物料': 2, '費用': 2 };
 
 // 從某個節點開始往下遞迴走訪，push 進 rows；seenPath 只防同一條路徑上的循環，
 // 不同分支共用同一顆料是正常情況，會各自出現一次
@@ -1768,6 +1770,7 @@ function renderTable() {
         <div class="stat-item">成品 <strong>${codes.filter(c=>c.attr==='成品').length}</strong></div>
         <div class="stat-item">半成品 <strong>${codes.filter(c=>c.attr==='半成品').length}</strong></div>
         <div class="stat-item">物料 <strong>${codes.filter(c=>c.attr==='物料').length}</strong></div>
+        <div class="stat-item">費用 <strong>${codes.filter(c=>c.attr==='費用').length}</strong></div>
         ${expCount > 0 ? `<div class="stat-item">客供費用倉 <strong>${expCount}</strong></div>` : ''}
     `;
 
@@ -1826,9 +1829,9 @@ function renderTable() {
         let h = `<td><input type="checkbox" class="row-checkbox" data-code="${c.code}" ${checked} onchange="toggleSelect('${c.code}')"></td>`;
 
         if (isEditing) {
-            // 取得現有歸屬成品（可複選）；物料（C）可掛在成品或半成品底下，半成品（B）只能掛在成品底下
+            // 取得現有歸屬成品（可複選）；物料（C）、費用（D）可掛在成品或半成品底下，半成品（B）只能掛在成品底下
             const curParents = getParentsOf(c.code);
-            const validParentAttrs = (c.attr === '物料' || c.attr === '半成品') ? ['成品', '半成品'] : ['成品'];
+            const validParentAttrs = (c.attr === '物料' || c.attr === '費用' || c.attr === '半成品') ? ['成品', '半成品'] : ['成品'];
             const products = codesCache.filter(p => validParentAttrs.includes(p.attr) && p.code !== c.code);
             const parentCheckboxes = products.length
                 ? products.map(p => `<label style="display:block;font-size:0.78rem;padding:1px 0;cursor:pointer;"><input type="checkbox" value="${p.code}" ${curParents.includes(p.code)?'checked':''}> ${p.attr === '半成品' ? '[半成品] ' : ''}${p.code}${p.description ? ' · ' + p.description.substring(0,18) : ''}</label>`).join('')
@@ -1905,7 +1908,7 @@ function renderTable() {
     } else {
         let groupKeys, getKey;
         if (groupBy === 'attr') {
-            groupKeys = ['成品', '半成品', '物料'];
+            groupKeys = ['成品', '半成品', '物料', '費用'];
             getKey = c => c.attr || '未分類';
         } else if (groupBy === 'material') {
             const allMats = [...new Set(sorted.map(c => c.material_code || '未分類'))].sort();
@@ -2213,7 +2216,7 @@ function renderUnassignedTable(items, cols, buildHeader, buildRow) {
     const productOptsHtml = productsOnly.map(p => `<option value="${p.code}">${p.code} ${(p.description||'').substring(0,20)}</option>`).join('');
     const semiOpts = semisOnly.map(s => [s.code, `<option value="${s.code}">[半成品] ${s.code} ${(s.description||'').substring(0,20)}</option>`]);
     const assignSelectTd = (item) => {
-        const semis = (item.attr === '物料' || item.attr === '半成品')
+        const semis = (item.attr === '物料' || item.attr === '費用' || item.attr === '半成品')
             ? semiOpts.filter(([code]) => code !== item.code).map(([, h]) => h).join('')
             : '';
         return `<td><select class="assign-parent-select" onchange="assignParent('${item.code}', this.value)">
@@ -2991,7 +2994,7 @@ function renderBomTable() {
         }
         item.generatedCode = code;
 
-        const attrOpts = [['A','成品'],['B','半成品'],['C','物料']];
+        const attrOpts = [['A','成品'],['B','半成品'],['C','物料'],['D','費用']];
         const srcOpts = [['1','自製'],['2','客供'],['3','外購']];
         const matOpts = Object.entries(getAllMaterials()).map(([k]) => [k, k]);
         const gradeOpts = [['N','新品'],['R','維修品']];
