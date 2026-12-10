@@ -203,22 +203,11 @@
         <div class="form-grid">
             <div class="form-group">
                 <label>屬性</label>
-                <select id="attr">
-                    <option value="">-- 請選擇 --</option>
-                    <option value="A">A - 成品</option>
-                    <option value="B">B - 半成品</option>
-                    <option value="C">C - 物料</option>
-                    <option value="D">D - 費用</option>
-                </select>
+                <select id="attr"><option value="">-- 請選擇 --</option></select>
             </div>
             <div class="form-group">
                 <label>產品來源</label>
-                <select id="source">
-                    <option value="">-- 請選擇 --</option>
-                    <option value="1">1 - 自製產品</option>
-                    <option value="2">2 - 客供產品</option>
-                    <option value="3">3 - 外購</option>
-                </select>
+                <select id="source"><option value="">-- 請選擇 --</option></select>
             </div>
             <div class="form-group">
                 <label style="display:flex;justify-content:space-between;align-items:center;">
@@ -231,11 +220,7 @@
             </div>
             <div class="form-group">
                 <label>品別</label>
-                <select id="grade">
-                    <option value="">-- 請選擇 --</option>
-                    <option value="N">N - 新品</option>
-                    <option value="R">R - 維修品</option>
-                </select>
+                <select id="grade"><option value="">-- 請選擇 --</option></select>
             </div>
             <div class="form-group">
                 <label>產品描述（選填）</label>
@@ -376,35 +361,15 @@
                 <div class="form-grid" style="margin-top:12px;">
                     <div class="form-group">
                         <label>預設產品來源</label>
-                        <select id="autoSource">
-                            <option value="2">2 - 客供產品</option>
-                            <option value="1">1 - 自製產品</option>
-                            <option value="3">3 - 外購</option>
-                        </select>
+                        <select id="autoSource"></select>
                     </div>
                     <div class="form-group">
                         <label>預設品別</label>
-                        <select id="autoGrade">
-                            <option value="N">N - 新品</option>
-                            <option value="R">R - 維修品</option>
-                        </select>
+                        <select id="autoGrade"></select>
                     </div>
                     <div class="form-group">
                         <label>無法判斷時的物料類型</label>
-                        <select id="autoFallbackMat">
-                            <option value="CON">CON - 一般耗材類</option>
-                            <option value="ELE">ELE - 電子電控類</option>
-                            <option value="MEC">MEC - 金屬材料/加工件類</option>
-                            <option value="PLA">PLA - 塑膠原料類</option>
-                            <option value="PAC">PAC - 包裝/紙材類</option>
-                            <option value="CHE">CHE - 化學耗材類</option>
-                            <option value="FAS">FAS - 標準鎖附五金類</option>
-                            <option value="PNE">PNE - 氣動氣路類</option>
-                            <option value="TRA">TRA - 傳動元件類</option>
-                            <option value="RUB">RUB - 橡膠/矽膠類</option>
-                            <option value="CAB">CAB - 線材/線纜類</option>
-                            <option value="OPT">OPT - 光學元件類</option>
-                        </select>
+                        <select id="autoFallbackMat"></select>
                     </div>
                 </div>
                 <div id="autoResult" style="margin-top:10px;font-size:0.85rem;color:#333;display:none;"></div>
@@ -414,57 +379,19 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>屬性（全部套用）</label>
-                    <select id="bomAttr" onchange="updateBomPreview()">
-                        <option value="">-- 各別指定 --</option>
-                        <option value="A">A - 成品</option>
-                        <option value="B">B - 半成品</option>
-                        <option value="C">C - 物料</option>
-                        <option value="D">D - 費用</option>
-                    </select>
+                    <select id="bomAttr" onchange="updateBomPreview()"><option value="">-- 各別指定 --</option></select>
                 </div>
                 <div class="form-group">
                     <label>產品來源（全部套用）</label>
-                    <select id="bomSource" onchange="updateBomPreview()">
-                        <option value="">-- 各別指定 --</option>
-                        <option value="1">1 - 自製產品</option>
-                        <option value="2">2 - 客供產品</option>
-                        <option value="3">3 - 外購</option>
-                    </select>
+                    <select id="bomSource" onchange="updateBomPreview()"><option value="">-- 各別指定 --</option></select>
                 </div>
                 <div class="form-group">
                     <label>物料類型（全部套用）</label>
-                    <select id="bomMaterial" onchange="updateBomPreview()">
-                        <option value="">-- 各別指定 --</option>
-                        <option value="ELE">ELE - 電子電控類</option>
-                        <option value="PNE">PNE - 氣動氣路類</option>
-                        <option value="MEC">MEC - 金屬材料/加工件類</option>
-                        <option value="PAC">PAC - 包裝/紙材類</option>
-                        <option value="PLA">PLA - 塑膠原料類</option>
-                        <option value="CHE">CHE - 化學耗材類</option>
-                        <option value="FAS">FAS - 標準鎖附五金類</option>
-                        <option value="TRA">TRA - 傳動元件類</option>
-                        <option value="RUB">RUB - 橡膠/矽膠類</option>
-                        <option value="CAB">CAB - 線材/線纜類</option>
-                        <option value="OPT">OPT - 光學元件類</option>
-                        <option value="CON">CON - 一般耗材類</option>
-                        <option value="RSP">RSP - Reticle SMIF Pod</option>
-                        <option value="FOS">FOS - Front Opening Shipping Box</option>
-                        <option value="LMB">LMB - Large Mask Box</option>
-                        <option value="FOU">FOU - Front Opening Unified Pod</option>
-                        <option value="OVT">OVT - Oval Tube</option>
-                        <option value="ARS">ARS - Automatic RSP Assembly Machine</option>
-                        <option value="ANJ">ANJ - Automatic Night Jar Measurement System</option>
-                        <option value="OHB">OHB - Overhead Hoist Buffer</option>
-                        <option value="AOI">AOI - Automated Optical Inspection</option>
-                    </select>
+                    <select id="bomMaterial" onchange="updateBomPreview()"><option value="">-- 各別指定 --</option></select>
                 </div>
                 <div class="form-group">
                     <label>品別（全部套用）</label>
-                    <select id="bomGrade" onchange="updateBomPreview()">
-                        <option value="">-- 各別指定 --</option>
-                        <option value="N">N - 新品</option>
-                        <option value="R">R - 維修品</option>
-                    </select>
+                    <select id="bomGrade" onchange="updateBomPreview()"><option value="">-- 各別指定 --</option></select>
                 </div>
             </div>
 
@@ -761,26 +688,87 @@ function setSyncStatus(ok) {
     else { el.innerHTML = '<span class="sync-err">&#9679; 連線失敗，請檢查網路</span>'; }
 }
 
-// === 編碼解析 ===
-const VALID_ATTR = ['A','B','C','D'];
-const VALID_SOURCE = ['1','2','3'];
-const VALID_MATERIAL = ['ELE','PNE','MEC','PAC','PLA','CHE','FAS','TRA','RUB','CAB','OPT','CON','RSP','FOS','LMB','FOU','OVT','ARS','ANJ','OHB','AOI'];
-const VALID_GRADE = ['N','R'];
+// === 編碼原則（唯一設定來源） ===
+// 標準編碼 10 碼 = 屬性(1) + 產品來源(1) + 物料類型(3) + 品別(1) + 流水號(4)，例：C1ELEN0001
+// 要新增或修改編碼原則，只需要改這裡：表單下拉選單、驗證、匯入解析、BOM 階層都會跟著更新。
+//   - attr.level   ：CSV 匯出的 BOM 階層（成品 0／半成品 1／物料、費用 2）
+//   - source.form  ：表單下拉選單顯示的文字（資料庫存的是 name）
+//   - material     ：內建物料類型；另可在「⚙ 管理類型」新增自訂類型（存在雲端 app_settings）
+const CODE_RULES = {
+    attr: [
+        { code: 'A', name: '成品',   level: 0 },
+        { code: 'B', name: '半成品', level: 1 },
+        { code: 'C', name: '物料',   level: 2 },
+        { code: 'D', name: '費用',   level: 2 },
+    ],
+    source: [
+        { code: '1', name: '自製', form: '自製產品' },
+        { code: '2', name: '客供', form: '客供產品' },
+        { code: '3', name: '外購', form: '外購' },
+    ],
+    material: [
+        { code: 'ELE', name: '電子電控類' },
+        { code: 'PNE', name: '氣動氣路類' },
+        { code: 'MEC', name: '金屬材料/加工件類' },
+        { code: 'PAC', name: '包裝/紙材類' },
+        { code: 'PLA', name: '塑膠原料類' },
+        { code: 'CHE', name: '化學耗材類' },
+        { code: 'FAS', name: '標準鎖附五金類' },
+        { code: 'TRA', name: '傳動元件類' },
+        { code: 'RUB', name: '橡膠/矽膠類' },
+        { code: 'CAB', name: '線材/線纜類' },
+        { code: 'OPT', name: '光學元件類' },
+        { code: 'CON', name: '一般耗材類' },
+        { code: 'RSP', name: 'Reticle SMIF Pod' },
+        { code: 'FOS', name: 'Front Opening Shipping Box' },
+        { code: 'LMB', name: 'Large Mask Box' },
+        { code: 'FOU', name: 'Front Opening Unified Pod' },
+        { code: 'OVT', name: 'Oval Tube' },
+        { code: 'ARS', name: 'Automatic RSP Assembly Machine' },
+        { code: 'ANJ', name: 'Automatic Night Jar Measurement System' },
+        { code: 'OHB', name: 'Overhead Hoist Buffer' },
+        { code: 'AOI', name: 'Automated Optical Inspection' },
+    ],
+    grade: [
+        { code: 'N', name: '新品' },
+        { code: 'R', name: '維修品' },
+    ],
+    serialDigits: 4,
+};
 
-const ATTR_LABEL = {A:'成品',B:'半成品',C:'物料',D:'費用'};
+// 以下全部由 CODE_RULES 推導，不要再另外手寫
+const _ruleMap = (seg, field = 'name') => Object.fromEntries(CODE_RULES[seg].map(r => [r.code, r[field]]));
+const VALID_ATTR = CODE_RULES.attr.map(r => r.code);
+const VALID_SOURCE = CODE_RULES.source.map(r => r.code);
+const VALID_MATERIAL = CODE_RULES.material.map(r => r.code); // 只有內建；含自訂請用 isValidMaterial()
+const VALID_GRADE = CODE_RULES.grade.map(r => r.code);
+const ATTR_LABEL = _ruleMap('attr');
+const SOURCE_LABEL = _ruleMap('source');
+const GRADE_LABEL = _ruleMap('grade');
+const MATERIAL_LABEL = _ruleMap('material'); // 內建預設名稱；顯示用請呼叫 materialLabel()
+const BOM_LEVEL_BY_ATTR = Object.fromEntries(CODE_RULES.attr.map(r => [r.name, r.level]));
+
+function isValidMaterial(code) { return Object.prototype.hasOwnProperty.call(getAllMaterials(), code); }
+function materialLabel(code) { return getAllMaterials()[code] || code; }
+
+// 依 CODE_RULES 產生 <option>；fmt 決定顯示文字
+function ruleOptions(seg, { selected = '', fmt = r => `${r.code} - ${r.form || r.name}` } = {}) {
+    const list = seg === 'material'
+        ? Object.entries(getAllMaterials()).map(([code, name]) => ({ code, name }))
+        : CODE_RULES[seg];
+    return list.map(r => `<option value="${r.code}" ${selected === r.code ? 'selected' : ''}>${fmt(r)}</option>`).join('');
+}
+
 // 客供費用倉 B碼
 const EXPENSE_MAT_LABEL = {T:'端子/接頭類',C:'線材/束線類',S:'焊接/耗材類',H:'五金/緊固類',P:'包裝/保護類',M:'化學/膠類',O:'其他雜項'};
 const VALID_EXPENSE_MAT = ['T','C','S','H','P','M','O'];
-const SOURCE_LABEL = {'1':'自製','2':'客供','3':'外購'};
-const GRADE_LABEL = {N:'新品',R:'維修品'};
-const MATERIAL_LABEL = {ELE:'電子電控類',PNE:'氣動氣路類',MEC:'金屬材料/加工件類',PAC:'包裝/紙材類',PLA:'塑膠原料類',CHE:'化學耗材類',FAS:'標準鎖附五金類',TRA:'傳動元件類',RUB:'橡膠/矽膠類',CAB:'線材/線纜類',OPT:'光學元件類',CON:'一般耗材類',RSP:'Reticle SMIF Pod',FOS:'Front Opening Shipping Box',LMB:'Large Mask Box',FOU:'Front Opening Unified Pod',OVT:'Oval Tube',ARS:'Automatic RSP Assembly Machine',ANJ:'Automatic Night Jar Measurement System',OHB:'Overhead Hoist Buffer',AOI:'Automated Optical Inspection'};
 
 function parseCode(str) {
     str = str.trim().toUpperCase();
     if (str.length !== 10) return null;
     const attr = str[0], source = str[1], mat = str.substring(2,5), grade = str[5], serial = str.substring(6,10);
-    if (!VALID_ATTR.includes(attr) || !VALID_SOURCE.includes(source) || !VALID_MATERIAL.includes(mat) || !VALID_GRADE.includes(grade) || !/^\d{4}$/.test(serial) || parseInt(serial) < 1) return null;
-    return { code: str, attr: ATTR_LABEL[attr], source: SOURCE_LABEL[source], materialCode: mat, material: MATERIAL_LABEL[mat], grade: GRADE_LABEL[grade], serial };
+    if (!VALID_ATTR.includes(attr) || !VALID_SOURCE.includes(source) || !isValidMaterial(mat) || !VALID_GRADE.includes(grade) || !/^\d{4}$/.test(serial) || parseInt(serial) < 1) return null;
+    return { code: str, attr: ATTR_LABEL[attr], source: SOURCE_LABEL[source], materialCode: mat, material: materialLabel(mat), grade: GRADE_LABEL[grade], serial };
 }
 
 const selectors = ['attr', 'source', 'material', 'grade'];
@@ -1520,7 +1508,6 @@ function exportSelectedCSV() {
 // （半成品掛半成品、物料掛在很深的半成品底下，階層還是分別維持 1 跟 2）。
 // 一個編碼若同時歸屬多個上層（共用件），會依各自路徑各出現一次，才能正確反映實際用在哪裡。
 const BOM_CSV_HEADER = '階層,編碼,上層編碼,屬性,產品來源,物料類型代碼,物料類型,品別,描述,建立日期\n';
-const BOM_LEVEL_BY_ATTR = { '成品': 0, '半成品': 1, '物料': 2, '費用': 2 };
 
 // 從某個節點開始往下遞迴走訪，push 進 rows；seenPath 只防同一條路徑上的循環，
 // 不同分支共用同一顆料是正常情況，會各自出現一次
@@ -1619,8 +1606,8 @@ async function saveEdit(origCode) {
 
     // 驗證新編碼格式
     if (newCode && newCode !== origCode) {
-        if (!/^[A-Z]\d[A-Z]{3}[A-Z]\d{4}$/.test(newCode)) {
-            showMsg('編碼格式不正確，需為 10 碼（如 A1MECN0001）', 'error');
+        if (!parseCode(newCode)) {
+            showMsg('編碼格式不正確，需為 10 碼且各段符合編碼原則（如 A1MECN0001）', 'error');
             return;
         }
         if (deletedCodesCache.some(c => c.code === newCode)) {
@@ -1645,7 +1632,7 @@ async function saveEdit(origCode) {
                 attr: parsed.attr || (oldItem && oldItem.attr) || '',
                 source: newSource !== undefined ? newSource : (oldItem && oldItem.source) || '',
                 material_code: newMatCode !== undefined ? newMatCode : (oldItem && oldItem.material_code) || '',
-                material: newMatCode !== undefined ? (MATERIAL_LABEL[newMatCode] || newMatCode) : (oldItem && oldItem.material) || '',
+                material: newMatCode !== undefined ? materialLabel(newMatCode) : (oldItem && oldItem.material) || '',
                 grade: newGrade !== undefined ? newGrade : (oldItem && oldItem.grade) || '',
                 description: newDesc !== undefined ? newDesc : (oldItem && oldItem.description) || ''
             };
@@ -1674,7 +1661,7 @@ async function saveEdit(origCode) {
             // 編碼不變：直接 PATCH
             const fields = {};
             if (newSource !== undefined) { fields.source = newSource; }
-            if (newMatCode !== undefined) { fields.material_code = newMatCode; fields.material = MATERIAL_LABEL[newMatCode] || newMatCode; }
+            if (newMatCode !== undefined) { fields.material_code = newMatCode; fields.material = materialLabel(newMatCode); }
             if (newGrade !== undefined) { fields.grade = newGrade; }
             if (newDesc !== undefined) { fields.description = newDesc; }
             await DB.update(origCode, fields);
@@ -1733,9 +1720,11 @@ function checkConflict(inputEl, origCode) {
 
 // === 建立來源 select ===
 function buildSourceSelect(current) {
-    const opts = [['自製產品','自製產品'],['客供產品','客供產品'],['外購','外購']];
+    // 歷史資料裡來源同時存在「自製」與「自製產品」兩種寫法，這裡沿用表單顯示文字
+    const opts = CODE_RULES.source.map(r => r.form || r.name);
+    if (current && !opts.includes(current)) opts.unshift(current);
     let h = '<select class="edit-select" data-field="source">';
-    opts.forEach(([v,l]) => { h += `<option value="${v}" ${current===v?'selected':''}>${l}</option>`; });
+    opts.forEach(v => { h += `<option value="${v}" ${current===v?'selected':''}>${v}</option>`; });
     h += '</select>';
     return h;
 }
@@ -1748,11 +1737,8 @@ function buildMaterialSelect(currentCode) {
 }
 
 function buildGradeSelect(current) {
-    const gradeMap = {'新品':'N','維修品':'R'};
-    const reverseGrade = {'N':'新品','R':'維修品'};
-    const curKey = gradeMap[current] || current;
     let h = '<select class="edit-select" data-field="grade">';
-    Object.entries(reverseGrade).forEach(([k,v]) => { h += `<option value="${v}" ${current===v?'selected':''}>${v}</option>`; });
+    Object.entries(GRADE_LABEL).forEach(([k,v]) => { h += `<option value="${v}" ${current===v?'selected':''}>${v}</option>`; });
     h += '</select>';
     return h;
 }
@@ -2351,9 +2337,7 @@ function showQuickAdd(parentCode, attrCode) {
         <label>來源
             <select id="qa_source_${parentCode}_${attrCode}" onchange="updateQaPreview('${parentCode}','${attrCode}')">
                 <option value="">--</option>
-                <option value="1">1 自製</option>
-                <option value="2">2 客供</option>
-                <option value="3">3 外購</option>
+                ${ruleOptions('source', { fmt: r => `${r.code} ${r.name}` })}
             </select>
         </label>
         <label>物料類型
@@ -2365,8 +2349,7 @@ function showQuickAdd(parentCode, attrCode) {
         <label>品別
             <select id="qa_grade_${parentCode}_${attrCode}" onchange="updateQaPreview('${parentCode}','${attrCode}')">
                 <option value="">--</option>
-                <option value="N">N 新品</option>
-                <option value="R">R 維修品</option>
+                ${ruleOptions('grade', { fmt: r => `${r.code} ${r.name}` })}
             </select>
         </label>
         <label>描述（選填）
@@ -2439,7 +2422,7 @@ async function submitQuickAdd(parentCode, attrCode) {
             attr: ATTR_LABEL[attrCode],
             source: SOURCE_LABEL[src],
             material_code: mat,
-            material: MATERIAL_LABEL[mat],
+            material: materialLabel(mat),
             grade: GRADE_LABEL[grade],
             description: desc
         };
@@ -3229,7 +3212,7 @@ async function confirmBom() {
             attr: ATTR_LABEL[a],
             source: SOURCE_LABEL[s],
             material_code: m,
-            material: MATERIAL_LABEL[m],
+            material: materialLabel(m),
             grade: GRADE_LABEL[g],
             description: item.name
         });
@@ -3307,7 +3290,7 @@ function exportBomCSV() {
         const s = batchSource || item.source;
         const m = batchMat || item.material;
         const g = batchGrade || item.grade;
-        return `${item.generatedCode},${ATTR_LABEL[a]},${SOURCE_LABEL[s]},${m},${MATERIAL_LABEL[m]},${GRADE_LABEL[g]},"${item.name}"`;
+        return `${item.generatedCode},${ATTR_LABEL[a]},${SOURCE_LABEL[s]},${m},${materialLabel(m)},${GRADE_LABEL[g]},"${item.name}"`;
     }).join('\n');
     const blob = new Blob(['\uFEFF' + header + rows], {type: 'text/csv;charset=utf-8;'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -3493,11 +3476,76 @@ async function toggleLock(code) {
     }
 }
 
-// === 自訂物料類型 ===
-function loadCustomMaterials() { return JSON.parse(localStorage.getItem('customMaterials') || '[]'); }
-function saveCustomMaterials(arr) { localStorage.setItem('customMaterials', JSON.stringify(arr)); }
-function loadBuiltinOverrides() { return JSON.parse(localStorage.getItem('builtinMatOverrides') || '{}'); }
-function saveBuiltinOverrides(m) { localStorage.setItem('builtinMatOverrides', JSON.stringify(m)); }
+// === 自訂物料類型（雲端共用） ===
+// 自訂類型與內建名稱覆寫存在 Supabase 的 app_settings 表（key/value），所有電腦共用；
+// localStorage 只當離線快取。雲端表尚未建立（或連不上）時，自動退回只存在這台電腦。
+const RULE_SETTINGS = {
+    custom:    { key: 'material_custom',    local: 'customMaterials',     empty: () => [] },
+    overrides: { key: 'material_overrides', local: 'builtinMatOverrides', empty: () => ({}) },
+};
+function _readLocalSetting(kind) {
+    try { return JSON.parse(localStorage.getItem(RULE_SETTINGS[kind].local)) || RULE_SETTINGS[kind].empty(); }
+    catch { return RULE_SETTINGS[kind].empty(); }
+}
+let ruleSettings = { custom: _readLocalSetting('custom'), overrides: _readLocalSetting('overrides') };
+let ruleSettingsCloud = null; // true＝雲端可用；false＝雲端表不存在或連線失敗；null＝尚未載入
+
+async function _putCloudSetting(kind) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_settings?on_conflict=key`, {
+        method: 'POST',
+        headers: { ..._HJ(), 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key: RULE_SETTINGS[kind].key, value: ruleSettings[kind], updated_at: new Date().toISOString() })
+    });
+    if (!res.ok) throw new Error(await res.text());
+}
+
+// 啟動時從雲端載入；本機若有雲端沒有的自訂類型（舊版只存在瀏覽器），合併後上傳，不會遺失
+async function loadRuleSettings() {
+    try {
+        const keys = Object.values(RULE_SETTINGS).map(r => r.key).join(',');
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/app_settings?select=key,value&key=in.(${keys})`, { headers: _H() });
+        if (!res.ok) throw new Error(await res.text());
+        const byKey = Object.fromEntries((await res.json()).map(r => [r.key, r.value]));
+        ruleSettingsCloud = true;
+
+        const local = { custom: _readLocalSetting('custom'), overrides: _readLocalSetting('overrides') };
+        const cloudCustom = Array.isArray(byKey.material_custom) ? byKey.material_custom : [];
+        const mergedCustom = cloudCustom.concat(local.custom.filter(l => !cloudCustom.some(c => c.code === l.code)));
+        const cloudOverrides = (byKey.material_overrides && typeof byKey.material_overrides === 'object') ? byKey.material_overrides : {};
+        const mergedOverrides = { ...local.overrides, ...cloudOverrides };
+
+        ruleSettings = { custom: mergedCustom, overrides: mergedOverrides };
+        const uploads = [];
+        if (!(RULE_SETTINGS.custom.key in byKey) || mergedCustom.length !== cloudCustom.length) uploads.push('custom');
+        if (!(RULE_SETTINGS.overrides.key in byKey) || Object.keys(mergedOverrides).length !== Object.keys(cloudOverrides).length) uploads.push('overrides');
+        for (const kind of uploads) {
+            const isEmpty = kind === 'custom' ? !mergedCustom.length : !Object.keys(mergedOverrides).length;
+            if (!isEmpty) await _putCloudSetting(kind);
+        }
+        Object.keys(RULE_SETTINGS).forEach(kind => localStorage.setItem(RULE_SETTINGS[kind].local, JSON.stringify(ruleSettings[kind])));
+    } catch (e) {
+        ruleSettingsCloud = false;
+        console.warn('雲端編碼原則設定載入失敗，改用本機設定：', e);
+    }
+}
+
+function _saveRuleSetting(kind, value) {
+    ruleSettings[kind] = value;
+    localStorage.setItem(RULE_SETTINGS[kind].local, JSON.stringify(value));
+    if (ruleSettingsCloud === false) return;
+    _putCloudSetting(kind)
+        .then(() => Logger.log('rule_setting', null, { key: RULE_SETTINGS[kind].key, value }))
+        .catch(e => {
+            ruleSettingsCloud = false;
+            alert('物料類型已存到這台電腦，但同步到雲端失敗：' + (e.message || e));
+            const body = _matMgrBody();
+            if (body) renderMatManager(body);
+        });
+}
+function loadCustomMaterials() { return ruleSettings.custom.map(r => ({ ...r })); }
+function saveCustomMaterials(arr) { _saveRuleSetting('custom', arr); }
+function loadBuiltinOverrides() { return { ...ruleSettings.overrides }; }
+function saveBuiltinOverrides(m) { _saveRuleSetting('overrides', m); }
 
 // 合併內建（含覆寫）+ 自訂，回傳 {code: label} 物件
 function getAllMaterials() {
@@ -3509,16 +3557,28 @@ function getAllMaterials() {
 }
 
 // 重新填充頁面上所有物料類型 select（保留當前選擇）
+// 依 CODE_RULES 重新產生頁面上所有編碼原則相關的 select（保留當前選擇）
+const RULE_SELECTS = [
+    // [select id, 編碼段, 第一個空白選項文字（null 表示沒有空白選項）, 預設值]
+    ['attr',            'attr',     '-- 請選擇 --'],
+    ['source',          'source',   '-- 請選擇 --'],
+    ['material',        'material', '-- 請選擇 --'],
+    ['grade',           'grade',    '-- 請選擇 --'],
+    ['bomAttr',         'attr',     '-- 各別指定 --'],
+    ['bomSource',       'source',   '-- 各別指定 --'],
+    ['bomMaterial',     'material', '-- 各別指定 --'],
+    ['bomGrade',        'grade',    '-- 各別指定 --'],
+    ['autoSource',      'source',   null, '2'],
+    ['autoGrade',       'grade',    null, 'N'],
+    ['autoFallbackMat', 'material', null, 'CON'],
+];
 function refreshMaterialDropdowns() {
-    const all = getAllMaterials();
-    const baseOpts = '<option value="">-- 請選擇 --</option>' +
-        Object.entries(all).map(([k, v]) => `<option value="${k}">${k} - ${v}</option>`).join('');
-    ['material'].forEach(id => {
+    RULE_SELECTS.forEach(([id, seg, blank, def]) => {
         const sel = document.getElementById(id);
         if (!sel) return;
-        const cur = sel.value;
-        sel.innerHTML = baseOpts;
-        if (cur) sel.value = cur;
+        const cur = sel.value || def || '';
+        sel.innerHTML = (blank !== null ? `<option value="">${blank}</option>` : '') + ruleOptions(seg);
+        if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
     });
 }
 
@@ -3556,8 +3616,13 @@ function renderMatManager(body) {
                 </td>
             </tr>`).join('');
 
+    const storageNote = ruleSettingsCloud
+        ? `<div style="padding:8px 12px;border-radius:6px;margin-bottom:14px;font-size:0.82rem;background:#e8f5e9;color:#2e7d32;">☁ 類型設定存在雲端，所有電腦共用。</div>`
+        : `<div style="padding:8px 12px;border-radius:6px;margin-bottom:14px;font-size:0.82rem;background:#fff3e0;color:#e65100;">⚠ 雲端設定表（app_settings）尚未建立或連線失敗，類型設定目前只存在這台電腦的瀏覽器。</div>`;
+
     body.innerHTML = `
     <div style="padding:20px;max-height:70vh;overflow-y:auto;">
+        ${storageNote}
         <h3 style="font-size:0.95rem;color:#333;margin-bottom:12px;">➕ 新增自訂類型</h3>
         <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px;">
             <div style="display:flex;flex-direction:column;gap:4px;">
@@ -3736,8 +3801,10 @@ if ('serviceWorker' in navigator) {
 
 // === 初始化 ===
 (async function init() {
+    refreshMaterialDropdowns(); // 先用內建＋本機快取的編碼原則把下拉選單填好
     try {
-        await loadCodes();
+        // 編碼原則（自訂物料類型）要先載入，parseCode() 才認得自訂類型
+        await Promise.all([loadRuleSettings(), loadCodes()]);
         // 一次性遷移：localStorage 的舊 BOM 歸屬 → DB bom_links
         await migrateBomMapToDb();
         // 不在載入時自動偵測歸屬：否則手動「移出」的品項每次重新整理都會被掛回去。需要時請按「重新偵測歸屬」。
